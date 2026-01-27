@@ -1,9 +1,12 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 )
 
@@ -74,7 +77,7 @@ func initMonitoring() {
 
 	//Slices
 
-	siteNames := siteNames()
+	siteNames := readArchieveSites()
 
 	for i := 0; i < monitoringTimes; i++ {
 
@@ -90,16 +93,13 @@ func initMonitoring() {
 
 }
 
-func siteNames() []string {
-	//Nivel acima dos arrays p n se preocupar com o tamanho do Slice
-	sites := []string{"https://www.airbnb.com.br", "https://www.alura.com.br", "https://www.caelum.com.br"}
-
-	return sites
-}
-
 func getSiteHealth(siteName string) {
 
-	response, _ := http.Get(siteName) //underline allows us to ignore de return of a variable we wont use when the method returns more than one value
+	response, err := http.Get(siteName) //underline allows us to ignore de return of a variable we wont use when the method returns more than one value
+
+	if err != nil {
+		fmt.Println("An Error Ocurred while reaching for site", err)
+	}
 
 	fmt.Println(response)
 
@@ -109,4 +109,35 @@ func getSiteHealth(siteName string) {
 		fmt.Println("Site: ", siteName, " está enfrentando erros. Por favor verificar logs")
 		fmt.Println("Status Code: ", response.StatusCode)
 	}
+}
+
+func readArchieveSites() []string {
+
+	var sites []string
+
+	archieve, err := os.Open("sites.txt") //reads archieve
+
+	if err != nil { // check if error is null
+		fmt.Println("An Error Ocurred", err)
+	}
+
+	fmt.Println(archieve)
+
+	reader := bufio.NewReader(archieve) //gets the archieve
+
+	for {
+		line, err := reader.ReadString('\n') // reads util the break of line
+
+		line = strings.TrimSpace(line)
+
+		fmt.Println(line)
+
+		sites = append(sites, line)
+
+		if err == io.EOF { //stops when the file gives back the error end of file
+			break
+		}
+	}
+
+	return sites
 }
