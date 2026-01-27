@@ -4,7 +4,12 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"time"
 )
+
+// Constants
+const monitoringTimes = 5
+const delayTime = 10
 
 func main() {
 	intro()
@@ -61,7 +66,38 @@ func initMonitoring() {
 
 	fmt.Println("MONITORING")
 
-	siteName := "https://www.alura.com.br"
+	//Arrays
+	//	var arr [4]string
+	//	arr[0] = "https://www.alura.com.br"
+	//	arr[1] = "www.airbnb.com.br"
+	//	fmt.Println(arr)
+
+	//Slices
+
+	siteNames := siteNames()
+
+	for i := 0; i < monitoringTimes; i++ {
+
+		for i, siteName := range siteNames { //for each
+			fmt.Println("Estou passando na posição", i, "do meu slice e essa posição tem o site: ", siteName)
+
+			getSiteHealth(siteName)
+		}
+
+		time.Sleep(delayTime * time.Minute) //it waits by 5 minutes to start again
+
+	}
+
+}
+
+func siteNames() []string {
+	//Nivel acima dos arrays p n se preocupar com o tamanho do Slice
+	sites := []string{"https://www.airbnb.com.br", "https://www.alura.com.br", "https://www.caelum.com.br"}
+
+	return sites
+}
+
+func getSiteHealth(siteName string) {
 
 	response, _ := http.Get(siteName) //underline allows us to ignore de return of a variable we wont use when the method returns more than one value
 
