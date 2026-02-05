@@ -4,21 +4,24 @@ import (
 	"bufio"
 	"fmt"
 	"io"
+	"io/ioutil"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 )
 
 // Constants
 const monitoringTimes = 5
-const delayTime = 10
+const delayTime = 1
 
 func main() {
 	intro()
 
 	for {
 
+		registerLog("site-falso", false)
 		showMenu()
 
 		comando := readCommand()
@@ -29,6 +32,7 @@ func main() {
 			initMonitoring()
 		case 2:
 			fmt.Println("Exibindo logs...")
+			printLogs()
 		case 0:
 			fmt.Println("saindo do programa...")
 			os.Exit(0)
@@ -135,9 +139,38 @@ func readArchieveSites() []string {
 		sites = append(sites, line)
 
 		if err == io.EOF { //stops when the file gives back the error end of file
+			registerLog(line, false)
 			break
 		}
+
+		registerLog(line, true)
+
 	}
 
 	return sites
+}
+
+func registerLog(site string, status bool) {
+	//O_RDWR permission to read and write on file
+	//O_CREATE permission to create a file if it's not created
+	//O_APPEND permission to create a line after the other
+	arch, err := os.OpenFile("log.txt", os.O_RDWR|os.O_CREATE|os.O_APPEND, 0666) //0666 its the default permission from the operation system to create a file
+
+	if err != nil {
+		fmt.Println(err)
+	}
+	//Date formats on go lang needs to be known on doc because its format it is different from other languages
+	arch.WriteString(site + " - Online: " + strconv.FormatBool(status) + " - TIME: " + time.Now().Format("02/01/2006  15:04:05") + "\n")
+
+	fmt.Println(arch)
+}
+
+func printLogs() {
+	arch, err := ioutil.ReadFile("log.txt")
+
+	if err == nil {
+		fmt.Println(err)
+	}
+
+	fmt.Print(arch)
 }

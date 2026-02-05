@@ -1,0 +1,13 @@
+site-falso- Online: falsesite-falso - Online: false
+https://www.airbnb.com.br - Online: true
+https://www.alura.com.br - Online: true
+https://www.caelum.com.br - Online: false
+site-falso - Online: false
+site-falso - Online: false - TIME: 04/02/2026  21:59:39
+https://www.airbnb.com.br - Online: true - TIME: 04/02/2026  21:59:42
+https://www.alura.com.br - Online: true - TIME: 04/02/2026  21:59:42
+https://www.caelum.com.br - Online: false - TIME: 04/02/2026  21:59:42
+site-falso - Online: false - TIME: 04/02/2026  22:04:46
+site-falso - Online: false - TIME: 04/02/2026  22:18:00
+site-falso - Online: false - TIME: 04/02/2026  22:19:09
+site-falso - Online: false - TIME: 04/02/2026  22:19:14
